@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nitropole, jeu de course</title>
+<meta name="description" content="Nitropole, un jeu de course de nuit, gratuit, sur Android. Sortie le 1er janvier 2027 à minuit. L'avant-première est déjà là.">
+<meta property="og:title" content="Nitropole : le feu passe au vert le 1er janvier 2027">
+<meta property="og:description" content="Un jeu de course de nuit, gratuit, sur Android. L'avant-première est déjà là.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://michael21230.github.io/nitropole/">
+<meta property="og:image" content="https://michael21230.github.io/nitropole/img/partage.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icone.png">
+<style>
+:root{color-scheme:dark;--nuit:#080a13;--sol:#10132180;--encre:#f1f3fb;--doux:#aeb6cc;--feu:#ff3b2f;--rose:#ff2fd0;--cyan:#6fe6ff;--bouton:#ff3b2f;--surbouton:#fff}
+.vert{--feu:#35f088;--bouton:#35f088;--surbouton:#04190c}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--nuit);color:var(--encre);font:17px/1.6 Roboto,"Segoe UI",system-ui,Arial,sans-serif;overflow-x:clip}
+img,video{max-width:100%;display:block}
+a{color:var(--cyan)}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+h1,h2,.n{font-family:Arial,Roboto,sans-serif;font-style:italic;font-weight:900;line-height:1.05;text-wrap:balance}
+h2{font-size:clamp(30px,4.6vw,50px);margin:0 0 .5em}
+p{margin:0 0 1em;max-width:62ch}
+.bande{padding:clamp(48px,7vw,96px) max(5vw,18px)}
+.dans{max-width:1180px;margin:0 auto}
+
+/* affiche */
+header{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;background:#05060c url(img/feu-large.webp) 50% 50%/cover no-repeat;isolation:isolate}
+header::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#05060ce8 0,#05060ca8 34%,#05060c00 62%),linear-gradient(0deg,var(--nuit) 0,#080a1300 26%)}
+nav{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px max(5vw,18px);font-size:15px}
+nav a{color:var(--encre);text-decoration:none}
+nav button{background:#0b0d16b0;color:var(--encre);border:1px solid #ffffff40;border-radius:99px;min-height:44px;padding:0 18px;font:inherit;cursor:pointer}
+.affiche{padding:24px max(5vw,18px) clamp(34px,7vh,80px);max-width:min(720px,100%)}
+h1{font-size:clamp(46px,6.9vw,104px);margin:0;text-transform:uppercase;text-shadow:0 0 .06em var(--rose),0 0 .34em var(--rose)}
+.accroche{font-size:clamp(18px,2vw,23px);line-height:1.4;margin:.7em 0 1.3em;max-width:30ch}
+#compte{display:flex;gap:clamp(8px,1.4vw,18px);margin:0 0 26px;padding:0;list-style:none}
+#compte li{width:clamp(66px,9vw,108px);text-align:center;color:var(--doux);font-size:14px}
+#compte b{display:block;color:#fff;background:#05060ad9;border:1px solid #ff2fd070;border-radius:12px;font:900 clamp(34px,5.2vw,62px)/1.25 Arial,sans-serif;font-variant-numeric:tabular-nums;text-shadow:0 0 .3em var(--rose);margin-bottom:6px}
+.btn{display:inline-block;background:var(--bouton);color:var(--surbouton);text-decoration:none;font-weight:800;font-size:clamp(18px,1.7vw,21px);line-height:1.25;padding:17px 28px;border-radius:14px;box-shadow:0 0 34px color-mix(in srgb,var(--bouton) 45%,transparent)}
+.btn small{display:block;font-weight:500;font-size:15px}
+.btn[aria-disabled=true]{opacity:.65;pointer-events:none}
+.petit{font-size:15px;color:#d3d9e8;margin:14px 0 0;max-width:46ch}
+.apres,.vert .avant{display:none!important}.vert .apres{display:block!important}.vert a.apres{display:inline-block!important}
+.vert header{background-image:url(img/vert-large.webp)}
+
+/* intro */
+.film{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:clamp(24px,4vw,60px);align-items:center}
+.film video{width:100%;aspect-ratio:16/9;object-fit:cover;background:#000;border-radius:14px}
+/* promesses */
+.promesses{background:#0d1020}
+.grille{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(12px,1.6vw,22px);margin-top:32px}
+figure{margin:0;grid-column:span 2;border-radius:14px;overflow:hidden;background:#171b31}
+figure.g{grid-column:span 3}
+figure img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}
+figure.g img{aspect-ratio:16/9}
+figcaption{padding:16px 18px 20px;line-height:1.4;font-size:16px;color:var(--doux)}
+figcaption b{display:block;color:var(--encre);font:italic 900 clamp(21px,2.3vw,29px)/1.1 Arial,sans-serif;margin-bottom:4px}
+/* boss */
+.boss{background:linear-gradient(100deg,#2a0d25,#10132a 60%)}
+.boss .dans{display:flex;gap:clamp(22px,4vw,60px);align-items:center}
+.boss img{height:auto;width:clamp(120px,22vw,260px);flex:none;border-radius:18px;background:#1a1020}
+blockquote{margin:0;font-size:clamp(20px,2.5vw,30px);line-height:1.4;font-weight:600}
+cite{display:block;font:600 17px/1.5 Arial,sans-serif;color:#ffbe5c;margin:14px 0 20px}
+.sec{background:transparent;color:var(--encre);border:1px solid #ffffff66;border-radius:12px;min-height:48px;padding:0 22px;font:700 16px Roboto,Arial,sans-serif;cursor:pointer}
+/* installer */
+.pose{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,5vw,80px)}
+ol{padding-left:1.3em;margin:0}ol li{margin-bottom:.8em;padding-left:.3em}ol li::marker{font-weight:800;color:var(--cyan)}
+dl{margin:0}dt{font-weight:700}dd{margin:.2em 0 1.2em;color:var(--doux)}
+.qr{display:flex;gap:22px;align-items:center;margin-top:28px}.qr img{width:168px;border-radius:12px;flex:none}
+@media(hover:none) and (pointer:coarse){.qr{display:none}}
+.fin{background:#0d1020}.fin .dans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,5vw,80px)}
+form{display:grid;gap:12px;max-width:480px}
+input,textarea{width:100%;font:16px/1.5 inherit;font-family:inherit;color:var(--encre);background:#ffffff12;border:1px solid #ffffff3d;border-radius:12px;padding:13px}
+textarea{min-height:110px;resize:vertical}::placeholder{color:#a4adc4}
+footer{padding:28px max(5vw,18px) 40px;color:var(--doux);font-size:15px;text-align:center}
+@media(max-width:760px){
+ header{background-image:url(img/feu-haut.webp);background-position:50% 0;background-size:100% auto;min-height:0;display:block}
+ .vert header{background-image:url(img/vert-haut.webp)}
+ header::before{bottom:auto;aspect-ratio:1080/1130;background:linear-gradient(0deg,var(--nuit) 0,#080a1300 20%),linear-gradient(#05060cb0,#05060c00 18%)}
+ .affiche{padding-top:calc(100vw - 88px)}
+ #compte li{width:auto;flex:1}
+ .film,.pose,.fin .dans{grid-template-columns:minmax(0,1fr)}
+ figure,figure.g{grid-column:1/-1}
+ .boss .dans{align-items:flex-start}.boss img{width:104px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+  <nav><a href="https://michael21230.github.io/" data-t="tous">Tous les jeux de Michael</a><button id="langue" type="button" lang="en">English</button></nav>
+  <div class="affiche">
+    <h1>Nitropole</h1>
+    <p class="accroche avant" data-t="accroche">Un jeu de course, la nuit, sous la pluie. Le feu passe au vert le 1er janvier 2027 à minuit.</p>
+    <p class="accroche apres" data-t="accroche2">Le feu est vert. Bonne année 2027, la ville est à toi.</p>
+    <ul id="compte" class="avant" role="timer"><li><b id="cj">–</b><span id="uj" data-t="jours">jours</span></li><li><b id="ch">–</b><span data-t="heures">heures</span></li><li><b id="cm">–</b><span data-t="min">minutes</span></li><li><b id="cs">–</b><span data-t="sec">secondes</span></li></ul>
+    <a class="btn avant" id="bAvant" data-goatcounter-click="telecharger-avant-premiere-nitropole" href="https://github.com/michael21230/nitropole/releases/download/avant-premiere/Nitropole-avant-premiere.apk"><span data-t="b1">Télécharger l’avant-première</span><small data-t="b1s">Android, 47 Mo, gratuit</small></a>
+    <a class="btn apres" id="bJeu" data-goatcounter-click="telecharger-android-nitropole" href="https://github.com/michael21230/nitropole/releases/latest/download/Nitropole.apk"><span data-t="b2">Télécharger le jeu</span><small data-t="b2s">Android, 230 Mo, gratuit</small></a>
+    <p class="petit avant" data-t="honnete">L’avant-première n’est pas encore le jeu : tu regardes l’intro, tu montes dans la voiture, tu ouvres tout, tu fais chanter le moteur… mais tu ne roules pas avant minuit.</p>
+    <p class="petit apres" id="attente" data-t="apres">Si tu as l’avant-première, installe le jeu à côté. Tu pourras ensuite la supprimer.</p>
+  </div>
+</header>
+
+<main>
+<section class="bande"><div class="dans film">
+  <div><h2 data-t="h1">On t’a donné une adresse et une vieille Fokus</h2>
+  <p data-t="p1">À Nitropole, on ne te donne rien d’autre. Le Boss te prend dans son équipe, le Baron tient la ville, et quelqu’un autour de la table n’est pas de ton côté.</p>
+  <p data-t="p2">Tu commences au feu rouge du Centre Néon. La suite se gagne, course après course.</p></div>
+  <video controls playsinline preload="none" poster="img/intro.jpg" src="img/intro.mp4"></video>
+</div></section>
+
+<section class="bande promesses"><div class="dans">
+  <h2 data-t="h2">Ce qui t’attend dans la ville</h2>
+  <div class="grille">
+    <figure class="g"><img src="img/enseignes.webp" loading="lazy" alt="" width="1000" height="562"><figcaption><b data-t="f1">24 courses</b><span data-t="f1p">Duels et pelotons, du quartier des enseignes jusqu’à la finale contre le Baron.</span></figcaption></figure>
+    <figure class="g"><img src="img/garage.webp" loading="lazy" alt="" width="1200" height="675"><figcaption><b data-t="f2">11 voitures à transformer</b><span data-t="f2p">Peinture, jantes, ailerons, autocollants, néons, moteur : tout se voit sur la voiture.</span></figcaption></figure>
+    <figure><img src="img/corniche.webp" loading="lazy" alt="" width="1000" height="562"><figcaption><b data-t="f3">Une ville ouverte</b><span data-t="f3p">Tu roules librement entre deux courses.</span></figcaption></figure>
+    <figure><img src="img/dragons.webp" loading="lazy" alt="" width="1000" height="562"><figcaption><b data-t="f4">Une vraie histoire</b><span data-t="f4p">Des films et des personnages, avec leurs voix en français et en anglais.</span></figcaption></figure>
+    <figure><img src="img/sommet.webp" loading="lazy" alt="" width="1000" height="562"><figcaption><b data-t="f5">Tes amis en ligne</b><span data-t="f5p">Crée une partie et défie-les par Internet.</span></figcaption></figure>
+  </div>
+</div></section>
+
+<section class="bande boss"><div class="dans">
+  <img src="img/boss.webp" width="290" height="290" alt="Le Boss">
+  <div><blockquote class="avant" data-t="mot">Doucement, petit. Le feu est rouge. Et il reste rouge jusqu’au premier janvier, à minuit. Ouvre les portes, regarde le moteur, monte le son. Mais tu ne roules pas.</blockquote>
+  <blockquote class="apres" data-t="mot2">Bonne année, petit. Le feu est vert. Les clés sont à toi.</blockquote>
+  <cite data-t="boss">Le Boss</cite><button class="sec avant" id="ecoute" type="button" data-t="ecoute">Écouter le Boss</button></div>
+</div></section>
+
+<section class="bande"><div class="dans pose">
+  <div><h2 data-t="h3">L’installer sur ton téléphone</h2>
+  <ol><li data-t="i1">Appuie sur le bouton de téléchargement, puis ouvre le fichier reçu.</li><li data-t="i2">Ton téléphone demande une autorisation : accepte « Installer des applis de cette source ».</li><li data-t="i3">S’il affiche « appli inconnue », choisis « Installer quand même ». C’est normal pour un jeu qui ne vient pas du Play Store.</li></ol>
+  <a class="btn avant" href="#" data-vers="bAvant" style="margin-top:14px" data-t="b1">Télécharger l’avant-première</a><a class="btn apres" href="#" data-vers="bJeu" style="margin-top:14px" data-t="b2">Télécharger le jeu</a>
+  <div class="qr"><img src="img/qr.svg" alt="QR code vers cette page"><p data-t="qr">Tu lis cette page sur un ordinateur ? Vise ce code avec l’appareil photo de ton téléphone.</p></div></div>
+  <dl><dt data-t="q1">Quel téléphone faut-il ?</dt><dd data-t="r1">Android 7 ou plus récent. L’image s’adapte à la puissance de l’appareil : plus il est récent, plus elle est belle.</dd>
+  <dt data-t="q2">Et sur iPhone ?</dt><dd data-t="r2">Il n’y a pas de version iPhone. Désolé.</dd>
+  <dt data-t="q3">Combien ça coûte ?</dt><dd data-t="r3">Rien. Pas de publicité, pas d’achat dans le jeu.</dd>
+  <dt class="avant" data-t="q4">Que se passe-t-il à minuit ?</dt><dd class="avant" data-t="r4">Le feu passe au vert dans l’avant-première, et le jeu complet se télécharge ici. L’heure est celle de Paris.</dd></dl>
+</div></section>
+
+<section class="bande fin"><div class="dans">
+  <div><h2 data-t="h4">Soutenir le jeu</h2><p data-t="don">Nitropole est gratuit et le restera. Si tu veux m’encourager à continuer, un petit don fait vraiment plaisir.</p>
+  <a class="sec" style="display:inline-flex;align-items:center;text-decoration:none" data-goatcounter-click="don-nitropole" href="https://www.paypal.me/michaelguichot" target="_blank" rel="noopener" data-t="donb">Faire un don</a>
+  <button class="sec" id="partage" type="button" data-t="part" style="margin-left:8px">Partager la page</button></div>
+  <div><h2 data-t="h5">M’écrire</h2><form id="f"><input type="hidden" name="_subject" value="Nouveau message, page du jeu Nitropole"><input id="fe" type="email" name="email" required autocomplete="email" placeholder="Ton e-mail, pour la réponse" aria-label="E-mail"><textarea id="fm" name="message" required placeholder="Un bug, une idée, un petit mot" aria-label="Message"></textarea><button class="sec" data-t="env">Envoyer</button><div id="fr" role="status"></div></form></div>
+</div></section>
+</main>
+<footer><span data-t="pied">Jeu créé par Michael Guichot.</span> <a href="confidentialite.html" data-t="conf">Confidentialité</a></footer>
+
+<script>
+{
+const $ = i => document.getElementById(i), local = /^(file:|http:\/\/(127|localhost))/.test(location.href), essai = local && new URLSearchParams(location.search).get('apercu');
+const EN = { tous: 'All games by Michael', accroche: 'A night-time street racing game, in the rain. The light turns green on January 1st, 2027 at midnight, Paris time.', accroche2: 'The light is green. Happy New Year 2027, the city is yours.', jours: 'days', heures: 'hours', min: 'minutes', sec: 'seconds', b1: 'Download the preview', b1s: 'Android, 47 MB, free', b2: 'Download the game', b2s: 'Android, 230 MB, free',
+ honnete: 'The preview is not the game yet: watch the intro, sit in the car, open everything, rev the engine… but no driving before midnight. The preview is in French.', apres: 'If you have the preview, install the game next to it. You can delete the preview afterwards.', h1: 'All you were given is an address and an old Fokus', p1: 'In Nitropole, nobody hands you anything else. The Boss takes you into his crew, the Baron runs the city, and someone around the table is not on your side.', p2: 'You start at the red light in Neon Centre. The rest is won, race after race.',
+ h2: 'What awaits you in the city', f1: '24 races', f1p: 'Duels and packs, from the neon signs district to the final against the Baron.', f2: '11 cars to customise', f2p: 'Paint, rims, spoilers, decals, neons, engine: every change shows on the car.', f3: 'An open city', f3p: 'Drive freely between races.', f4: 'A real story', f4p: 'Films and characters, voiced in French and English.', f5: 'Your friends online', f5p: 'Host a game and challenge them over the Internet.',
+ mot: 'Easy, kid. The light is red. And it stays red until January first, at midnight. Open the doors, look at the engine, turn up the sound. But you’re not driving.', mot2: 'Happy New Year, kid. The light is green. The keys are yours.', boss: 'The Boss', ecoute: 'Listen to the Boss (in French)', h3: 'Installing it on your phone', i1: 'Tap the download button, then open the file you received.', i2: 'Your phone asks for permission: accept “Install apps from this source”.', i3: 'If it says “unknown app”, choose “Install anyway”. That is normal for a game that does not come from the Play Store.',
+ qr: 'Reading this on a computer? Point your phone’s camera at this code.', q1: 'Which phone do I need?', r1: 'Android 7 or newer. The picture adapts to your device: the newer it is, the better it looks.', q2: 'What about iPhone?', r2: 'There is no iPhone version. Sorry.', q3: 'How much is it?', r3: 'Nothing. No ads, no in-game purchases.', q4: 'What happens at midnight?', r4: 'The light turns green in the preview, and the full game becomes available here. Midnight is Paris time.',
+ h4: 'Support the game', don: 'Nitropole is free and will stay free. If you want to encourage me to keep going, a small donation is truly welcome.', donb: 'Donate', part: 'Share this page', h5: 'Write to me', env: 'Send', pied: 'Game created by Michael Guichot.', conf: 'Privacy' };
+const FR = {}; document.querySelectorAll('[data-t]').forEach(e => FR[e.dataset.t] = e.textContent);
+let lg = (navigator.language || 'fr').startsWith('fr') ? 'fr' : 'en'; try { lg = localStorage.getItem('nitro-langue') || lg; } catch (e) {}
+const dit = (f, e) => lg === 'fr' ? f : e;
+function langue() { const D = lg === 'fr' ? FR : EN; document.documentElement.lang = lg; document.querySelectorAll('[data-t]').forEach(e => e.textContent = D[e.dataset.t] || FR[e.dataset.t]); $('langue').textContent = dit('English', 'Français'); $('langue').lang = dit('en', 'fr'); $('fe').placeholder = dit('Ton e-mail, pour la réponse', 'Your e-mail, so I can reply'); $('fm').placeholder = dit('Un bug, une idée, un petit mot', 'A bug, an idea, a few words'); etat(); }
+$('langue').onclick = () => { lg = lg === 'fr' ? 'en' : 'fr'; try { localStorage.setItem('nitro-langue', lg); } catch (e) {} langue(); };
+
+// date et état lus dans avant.json, le même fichier que l'appli
+let info = { date: '2027-01-01T00:00:00+01:00', publie: false }, lu = 0, vuG = 0, sorti = false;
+async function lire() { lu = Date.now(); try { const r = await fetch('avant.json?' + lu, { cache: 'no-store' }); if (r.ok) { const j = await r.json(); if (Date.parse(j.date) > 0) info = j; } } catch (e) {} if (essai === 'vert') info.publie = true;
+  if (!info.publie && reste() <= 0 && Date.now() - vuG > 60000) { vuG = Date.now(); try { const r = await fetch('https://api.github.com/repos/michael21230/nitropole/releases/latest'); if (r.ok) sorti = (await r.json()).assets.some(a => a.name === 'Nitropole.apk'); } catch (e) {} }   // demandé aussi à GitHub : marche même si avant.json a du retard
+  if (sorti) info.publie = true; etat(); }
+const reste = () => essai ? 0 : Math.max(0, Date.parse(info.date) - Date.now());
+function etat() { const v = reste() <= 0; document.documentElement.classList.toggle('vert', v); const p = !!info.publie, b = $('bJeu'); b.setAttribute('aria-disabled', String(!p)); $('attente').textContent = p ? dit(FR.apres, EN.apres) : dit('Le jeu arrive d’une minute à l’autre. La page se met à jour toute seule.', 'The game will be here any minute. This page updates by itself.'); }
+function tic() { const s = Math.ceil(reste() / 1000), z = n => String(n).padStart(2, '0'); $('cj').textContent = s / 86400 | 0; $('ch').textContent = z((s / 3600 | 0) % 24); $('cm').textContent = z((s / 60 | 0) % 60); $('cs').textContent = z(s % 60); const j = s / 86400 | 0; $('uj').textContent = dit(j > 1 ? 'jours' : 'jour', j === 1 ? 'day' : 'days');
+  if (!s) { if (!document.documentElement.classList.contains('vert')) etat(); if (!info.publie && Date.now() - lu > 20000) lire(); } }
+document.querySelectorAll('[data-vers]').forEach(a => { a.href = $(a.dataset.vers).href; });
+let son = null; $('ecoute').onclick = () => { if (son && !son.paused) { son.pause(); return; } son = son || new Audio('img/boss.m4a'); son.currentTime = 0; son.play(); };
+$('partage').onclick = async () => { const u = 'https://michael21230.github.io/nitropole/'; try { if (navigator.share) return await navigator.share({ title: 'Nitropole', text: dit('Le feu passe au vert le 1er janvier 2027 à minuit.', 'The light turns green on January 1st, 2027.'), url: u }); await navigator.clipboard.writeText(u); $('partage').textContent = dit('Lien copié', 'Link copied'); } catch (e) {} };
+$('f').onsubmit = async e => { e.preventDefault(); const m = $('fr'); if (local) { m.textContent = 'Brouillon : rien n’est envoyé.'; return; } m.textContent = dit('Envoi…', 'Sending…'); try { const r = await fetch('https://formspree.io/f/xpprzyjk', { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(e.target) }); m.textContent = r.ok ? dit('Merci, ton message est bien parti.', 'Thank you, your message was sent.') : dit('L’envoi a échoué. Vérifie ton e-mail puis réessaie.', 'Sending failed. Check your e-mail and try again.'); if (r.ok) e.target.reset(); } catch (x) { m.textContent = dit('Pas de connexion. Réessaie.', 'No connection. Try again.'); } };
+langue(); tic(); setInterval(tic, 1000); lire(); setInterval(lire, 300000);
+if (!local) { const s = document.createElement('script'); s.async = true; s.dataset.goatcounter = 'https://jeux-michael.goatcounter.com/count'; s.src = 'https://gc.zgo.at/count.js'; document.body.appendChild(s); }
+}
+</script>
+</body>
+</html>
