@@ -1,1 +1,5 @@
-{ "date": "2027-01-01T00:00:00+01:00", "publie": false, "lien": "https://michael21230.github.io/nitropole/" }
+{
+ "date": "2027-01-01T00:00:00+01:00",
+ "publie": true,
+ "lien": "https://michael21230.github.io/nitropole/"
+}
