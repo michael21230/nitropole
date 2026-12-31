@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Nitropole, jeu de course</title>
-<meta name="description" content="Nitropole, un jeu de course de nuit, gratuit, sur Android. Sortie le 1er janvier 2027 à minuit. L'avant-première est déjà là.">
+<meta name="description" content="Nitropole, un jeu de course de nuit, gratuit, sur Android et PC. Sortie le 1er janvier 2027 à minuit. L'avant-première est déjà là.">
 <meta property="og:title" content="Nitropole : le feu passe au vert le 1er janvier 2027">
-<meta property="og:description" content="Un jeu de course de nuit, gratuit, sur Android. L'avant-première est déjà là.">
+<meta property="og:description" content="Un jeu de course de nuit, gratuit, sur Android et PC. L'avant-première est déjà là.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://michael21230.github.io/nitropole/">
 <meta property="og:image" content="https://michael21230.github.io/nitropole/img/partage.jpg">
@@ -87,7 +87,7 @@ footer{padding:28px max(5vw,18px) 40px;color:var(--doux);font-size:15px;text-ali
  .boss .dans{align-items:flex-start}.boss img{width:104px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-</style>
+.pcb{margin-top:10px}#bJeu,.pcb{margin-right:10px}.apres.btn+.petit{margin-top:14px}</style>
 </head>
 <body>
 <header>
@@ -98,7 +98,9 @@ footer{padding:28px max(5vw,18px) 40px;color:var(--doux);font-size:15px;text-ali
     <p class="accroche apres" data-t="accroche2">Le feu est vert. Bonne année 2027, la ville est à toi.</p>
     <ul id="compte" class="avant" role="timer"><li><b id="cj">–</b><span id="uj" data-t="jours">jours</span></li><li><b id="ch">–</b><span data-t="heures">heures</span></li><li><b id="cm">–</b><span data-t="min">minutes</span></li><li><b id="cs">–</b><span data-t="sec">secondes</span></li></ul>
     <a class="btn avant" id="bAvant" data-goatcounter-click="telecharger-avant-premiere-nitropole" href="https://github.com/michael21230/nitropole/releases/download/avant-premiere/Nitropole-avant-premiere.apk"><span data-t="b1">Télécharger l’avant-première</span><small data-t="b1s">Android, 47 Mo, gratuit</small></a>
-    <a class="btn apres" id="bJeu" data-goatcounter-click="telecharger-android-nitropole" href="https://github.com/michael21230/nitropole/releases/latest/download/Nitropole.apk"><span data-t="b2">Télécharger le jeu</span><small data-t="b2s">Android, 230 Mo, gratuit</small></a>
+    <a class="btn apres" id="bJeu" data-goatcounter-click="telecharger-android-nitropole" href="https://github.com/michael21230/nitropole/releases/latest/download/Nitropole.apk"><span data-t="b2">Télécharger le jeu</span><small data-t="b2s">Android, 285 Mo, gratuit</small></a>
+    <a class="btn apres pcb" data-goatcounter-click="telecharger-windows-nitropole" href="https://github.com/michael21230/nitropole/releases/latest/download/Nitropole-windows.zip"><span data-t="b3">Version Windows</span><small data-t="b3s">PC, 850 Mo, gratuit</small></a>
+    <a class="btn apres pcb" data-goatcounter-click="telecharger-linux-nitropole" href="https://github.com/michael21230/nitropole/releases/latest/download/Nitropole-linux.AppImage"><span data-t="b4">Version Linux et Steam Deck</span><small data-t="b4s">PC, 827 Mo, gratuit</small></a>
     <p class="petit avant" data-t="honnete">L’avant-première n’est pas encore le jeu : tu regardes l’intro, tu montes dans la voiture, tu ouvres tout, tu fais chanter le moteur… mais tu ne roules pas avant minuit.</p>
     <p class="petit apres" id="attente" data-t="apres">Si tu as l’avant-première, installe le jeu à côté. Tu pourras ensuite la supprimer.</p>
   </div>
@@ -115,7 +117,7 @@ footer{padding:28px max(5vw,18px) 40px;color:var(--doux);font-size:15px;text-ali
 <section class="bande promesses"><div class="dans">
   <h2 data-t="h2">Ce qui t’attend dans la ville</h2>
   <div class="grille">
-    <figure class="g"><img src="img/enseignes.webp" loading="lazy" alt="" width="1000" height="562"><figcaption><b data-t="f1">24 courses</b><span data-t="f1p">Duels et pelotons, du quartier des enseignes jusqu’à la finale contre le Baron.</span></figcaption></figure>
+    <figure class="g"><img src="img/enseignes.webp" loading="lazy" alt="" width="1000" height="562"><figcaption><b data-t="f1">40 courses</b><span data-t="f1p">Duels et pelotons, du quartier des enseignes jusqu’à la finale contre le Baron.</span></figcaption></figure>
     <figure class="g"><img src="img/garage.webp" loading="lazy" alt="" width="1200" height="675"><figcaption><b data-t="f2">11 voitures à transformer</b><span data-t="f2p">Peinture, jantes, ailerons, autocollants, néons, moteur : tout se voit sur la voiture.</span></figcaption></figure>
     <figure><img src="img/corniche.webp" loading="lazy" alt="" width="1000" height="562"><figcaption><b data-t="f3">Une ville ouverte</b><span data-t="f3p">Tu roules librement entre deux courses.</span></figcaption></figure>
     <figure><img src="img/dragons.webp" loading="lazy" alt="" width="1000" height="562"><figcaption><b data-t="f4">Une vraie histoire</b><span data-t="f4p">Des films et des personnages, avec leurs voix en français et en anglais.</span></figcaption></figure>
@@ -132,7 +134,9 @@ footer{padding:28px max(5vw,18px) 40px;color:var(--doux);font-size:15px;text-ali
 
 <section class="bande"><div class="dans pose">
   <div><h2 data-t="h3">L’installer sur ton téléphone</h2>
-  <ol><li data-t="i1">Appuie sur le bouton de téléchargement, puis ouvre le fichier reçu.</li><li data-t="i2">Ton téléphone demande une autorisation : accepte « Installer des applis de cette source ».</li><li data-t="i3">S’il affiche « appli inconnue », choisis « Installer quand même ». C’est normal pour un jeu qui ne vient pas du Play Store.</li></ol>
+  <ol><li data-t="i1">Appuie sur le bouton de téléchargement, puis ouvre le fichier reçu.</li><li data-t="i2">Ton téléphone demande une autorisation : accepte « Installer des applis de cette source ».</li><li data-t="i3">S’il affiche « appli inconnue », choisis « Installer quand même ». C’est normal pour un jeu qui ne vient pas du Play Store.</li></ol>
+  <h2 style="margin-top:26px" data-t="hpc">L’installer sur PC</h2>
+  <ol><li data-t="c1">Windows : extrais tout le fichier zip dans un dossier, puis lance Nitropole.exe.</li><li data-t="c2">Si Windows affiche un écran bleu, choisis « Informations complémentaires », puis « Exécuter quand même ». C’est normal pour un petit jeu sans signature payante.</li><li data-t="c3">Linux et Steam Deck : dans les propriétés du fichier, coche « Est exécutable », puis lance-le.</li><li data-t="c4">La manette marche, et les vidéos haute définition sont déjà dedans.</li></ol>
   <a class="btn avant" href="#" data-vers="bAvant" style="margin-top:14px" data-t="b1">Télécharger l’avant-première</a><a class="btn apres" href="#" data-vers="bJeu" style="margin-top:14px" data-t="b2">Télécharger le jeu</a>
   <div class="qr"><img src="img/qr.svg" alt="QR code vers cette page"><p data-t="qr">Tu lis cette page sur un ordinateur ? Vise ce code avec l’appareil photo de ton téléphone.</p></div></div>
   <dl><dt data-t="q1">Quel téléphone faut-il ?</dt><dd data-t="r1">Android 7 ou plus récent. L’image s’adapte à la puissance de l’appareil : plus il est récent, plus elle est belle.</dd>
@@ -153,9 +157,9 @@ footer{padding:28px max(5vw,18px) 40px;color:var(--doux);font-size:15px;text-ali
 <script>
 {
 const $ = i => document.getElementById(i), local = /^(file:|http:\/\/(127|localhost))/.test(location.href), essai = local && new URLSearchParams(location.search).get('apercu');
-const EN = { tous: 'All games by Michael', accroche: 'A night-time street racing game, in the rain. The light turns green on January 1st, 2027 at midnight, Paris time.', accroche2: 'The light is green. Happy New Year 2027, the city is yours.', jours: 'days', heures: 'hours', min: 'minutes', sec: 'seconds', b1: 'Download the preview', b1s: 'Android, 47 MB, free', b2: 'Download the game', b2s: 'Android, 230 MB, free',
+const EN = { tous: 'All games by Michael', accroche: 'A night-time street racing game, in the rain. The light turns green on January 1st, 2027 at midnight, Paris time.', accroche2: 'The light is green. Happy New Year 2027, the city is yours.', jours: 'days', heures: 'hours', min: 'minutes', sec: 'seconds', b1: 'Download the preview', b1s: 'Android, 47 MB, free', b2: 'Download the game', b2s: 'Android, 285 MB, free', b3: 'Windows version', b3s: 'PC, 850 MB, free', b4: 'Linux and Steam Deck version', b4s: 'PC, 827 MB, free', hpc: 'Installing it on a PC', c1: 'Windows: extract the whole zip into a folder, then run Nitropole.exe.', c2: 'If Windows shows a blue screen, choose “More info”, then “Run anyway”. That is normal for a small game without a paid signature.', c3: 'Linux and Steam Deck: in the file’s properties, tick “Is executable”, then run it.', c4: 'A controller works, and the high-definition videos are included.',
  honnete: 'The preview is not the game yet: watch the intro, sit in the car, open everything, rev the engine… but no driving before midnight. The preview is in French.', apres: 'If you have the preview, install the game next to it. You can delete the preview afterwards.', h1: 'All you were given is an address and an old Fokus', p1: 'In Nitropole, nobody hands you anything else. The Boss takes you into his crew, the Baron runs the city, and someone around the table is not on your side.', p2: 'You start at the red light in Neon Centre. The rest is won, race after race.',
- h2: 'What awaits you in the city', f1: '24 races', f1p: 'Duels and packs, from the neon signs district to the final against the Baron.', f2: '11 cars to customise', f2p: 'Paint, rims, spoilers, decals, neons, engine: every change shows on the car.', f3: 'An open city', f3p: 'Drive freely between races.', f4: 'A real story', f4p: 'Films and characters, voiced in French and English.', f5: 'Your friends online', f5p: 'Host a game and challenge them over the Internet.',
+ h2: 'What awaits you in the city', f1: '40 races', f1p: 'Duels and packs, from the neon signs district to the final against the Baron.', f2: '11 cars to customise', f2p: 'Paint, rims, spoilers, decals, neons, engine: every change shows on the car.', f3: 'An open city', f3p: 'Drive freely between races.', f4: 'A real story', f4p: 'Films and characters, voiced in French and English.', f5: 'Your friends online', f5p: 'Host a game and challenge them over the Internet.',
  mot: 'Easy, kid. The light is red. And it stays red until January first, at midnight. Open the doors, look at the engine, turn up the sound. But you’re not driving.', mot2: 'Happy New Year, kid. The light is green. The keys are yours.', boss: 'The Boss', ecoute: 'Listen to the Boss (in French)', h3: 'Installing it on your phone', i1: 'Tap the download button, then open the file you received.', i2: 'Your phone asks for permission: accept “Install apps from this source”.', i3: 'If it says “unknown app”, choose “Install anyway”. That is normal for a game that does not come from the Play Store.',
  qr: 'Reading this on a computer? Point your phone’s camera at this code.', q1: 'Which phone do I need?', r1: 'Android 7 or newer. The picture adapts to your device: the newer it is, the better it looks.', q2: 'What about iPhone?', r2: 'There is no iPhone version. Sorry.', q3: 'How much is it?', r3: 'Nothing. No ads, no in-game purchases.', q4: 'What happens at midnight?', r4: 'The light turns green in the preview, and the full game becomes available here. Midnight is Paris time.',
  h4: 'Support the game', don: 'Nitropole is free and will stay free. If you want to encourage me to keep going, a small donation is truly welcome.', donb: 'Donate', part: 'Share this page', h5: 'Write to me', env: 'Send', pied: 'Game created by Michael Guichot.', conf: 'Privacy' };
@@ -171,7 +175,7 @@ async function lire() { lu = Date.now(); try { const r = await fetch('avant.json
   if (!info.publie && reste() <= 0 && Date.now() - vuG > 60000) { vuG = Date.now(); try { const r = await fetch('https://api.github.com/repos/michael21230/nitropole/releases/latest'); if (r.ok) sorti = (await r.json()).assets.some(a => a.name === 'Nitropole.apk'); } catch (e) {} }   // demandé aussi à GitHub : marche même si avant.json a du retard
   if (sorti) info.publie = true; etat(); }
 const reste = () => essai ? 0 : Math.max(0, Date.parse(info.date) - Date.now());
-function etat() { const v = reste() <= 0; document.documentElement.classList.toggle('vert', v); const p = !!info.publie, b = $('bJeu'); b.setAttribute('aria-disabled', String(!p)); $('attente').textContent = p ? dit(FR.apres, EN.apres) : dit('Le jeu arrive d’une minute à l’autre. La page se met à jour toute seule.', 'The game will be here any minute. This page updates by itself.'); }
+function etat() { const v = reste() <= 0; document.documentElement.classList.toggle('vert', v); const p = !!info.publie, b = $('bJeu'); b.setAttribute('aria-disabled', String(!p)); document.querySelectorAll('.pcb').forEach(x => x.setAttribute('aria-disabled', String(!p))); $('attente').textContent = p ? dit(FR.apres, EN.apres) : dit('Le jeu arrive d’une minute à l’autre. La page se met à jour toute seule.', 'The game will be here any minute. This page updates by itself.'); }
 function tic() { const s = Math.ceil(reste() / 1000), z = n => String(n).padStart(2, '0'); $('cj').textContent = s / 86400 | 0; $('ch').textContent = z((s / 3600 | 0) % 24); $('cm').textContent = z((s / 60 | 0) % 60); $('cs').textContent = z(s % 60); const j = s / 86400 | 0; $('uj').textContent = dit(j > 1 ? 'jours' : 'jour', j === 1 ? 'day' : 'days');
   if (!s) { if (!document.documentElement.classList.contains('vert')) etat(); if (!info.publie && Date.now() - lu > 20000) lire(); } }
 document.querySelectorAll('[data-vers]').forEach(a => { a.href = $(a.dataset.vers).href; });
